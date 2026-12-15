@@ -587,52 +587,7 @@ export default function ProductForm() {
 
         {/* PUBLICATION */}
 
-        <div className="admin-panel">
-
-          <h2>Publication settings</h2>
-
-          <label>
-            Product status
-
-            <select
-              value={form.status}
-              onChange={(event) =>
-                changeField(
-                  "status",
-                  event.target.value
-                )
-              }
-            >
-              <option value="draft">
-                Draft — hidden from customers
-              </option>
-
-              <option value="published">
-                Published — visible to customers
-              </option>
-
-            </select>
-
-          </label>
-
-          <label className="checkbox-label">
-
-            <input
-              type="checkbox"
-              checked={form.featured}
-              onChange={(event) =>
-                changeField(
-                  "featured",
-                  event.target.checked
-                )
-              }
-            />
-
-            Feature this product on the homepage
-
-          </label>
-
-        </div>
+         
 
         <button
           className="primary-button"

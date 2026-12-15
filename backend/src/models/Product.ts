@@ -134,7 +134,7 @@ const productSchema = new Schema(
     status: {
       type: String,
       enum: ["draft", "published"],
-      default: "draft"
+      default: "published"
     }
   },
 
