@@ -87,7 +87,7 @@ export default function ProductDetails() {
     return (
       <div className="empty-state">
         <h2>Product unavailable</h2>
-        <Link to="/shop">Return to shop</Link>
+        <Link to="/">Return to shop</Link>
       </div>
     );
   }
@@ -112,7 +112,7 @@ export default function ProductDetails() {
   return (
     <main className="container section">
 
-      <Link to="/shop" className="text-link">
+      <Link to="/" className="text-link">
         <ArrowLeft size={18} />
         Back to collection
       </Link>

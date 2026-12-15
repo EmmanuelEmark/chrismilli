@@ -1,294 +1,565 @@
 import { useEffect, useState } from "react";
 
-import { Link } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
 
 import {
-  ArrowRight,
   Wine,
-  Package,
   MessageCircle,
-  ShieldCheck
+  ChevronRight,
+  RefreshCw
 } from "lucide-react";
 
 import api from "../services/api";
 
 import ProductCard from "../components/ProductCard";
 
-import {
-  CATEGORIES
-} from "../types";
+import { CATEGORIES } from "../types";
 
 import type {
   Product,
   ProductsResponse
 } from "../types";
 
+import { createContactLink } from "../utils/whatsapp";
+
+import "../styles/home.css";
+
 export default function Home() {
+
+  // ======================================
+  // URL PARAMETERS
+  // ======================================
+
+  const [searchParams, setSearchParams] =
+    useSearchParams();
+
+  const search =
+    searchParams.get("search") || "";
+
+  const category =
+    searchParams.get("category") || "all";
+
+  const sort =
+    searchParams.get("sort") || "latest";
+
+  const page = Math.max(
+    1,
+    Math.floor(
+      Number(searchParams.get("page")) || 1
+    )
+  );
+
+  // ======================================
+  // PRODUCT STATES
+  // ======================================
+
   const [products, setProducts] =
     useState<Product[]>([]);
 
   const [loading, setLoading] =
     useState(true);
 
-  const [error, setError] = useState(false);
+  const [error, setError] =
+    useState(false);
+
+  const [pages, setPages] =
+    useState(0);
+
+  const [total, setTotal] =
+    useState(0);
+
+  const [retry, setRetry] =
+    useState(0);
+
+  // ======================================
+  // FETCH PRODUCTS FROM BACKEND
+  // ======================================
 
   useEffect(() => {
 
-    api
-      .get<ProductsResponse>("/products", {
-        params: {
-          featured: true,
-          limit: 8
-        }
-      })
-      .then((response) => {
-        setProducts(response.data.products);
-      })
-      .catch(() => setError(true))
-      .finally(() => setLoading(false));
+    const controller = new AbortController();
 
-  }, []);
+    setLoading(true);
+    setError(false);
+
+    api.get<ProductsResponse>("/products", {
+
+      params: {
+        category,
+        search,
+        sort,
+        page,
+        limit: 24
+      },
+
+      signal: controller.signal
+
+    })
+
+    .then(({ data }) => {
+
+      if (controller.signal.aborted) return;
+
+      setProducts(data.products);
+
+      setPages(data.pagination.pages);
+
+      setTotal(data.pagination.total);
+
+    })
+
+    .catch(() => {
+
+      if (!controller.signal.aborted) {
+        setError(true);
+      }
+
+    })
+
+    .finally(() => {
+
+      if (!controller.signal.aborted) {
+        setLoading(false);
+      }
+
+    });
+
+    return () => controller.abort();
+
+  }, [category, page, retry, search, sort]);
+
+  // ======================================
+  // CHANGE CATEGORY
+  // ======================================
+
+  const selectCategory = (
+    nextCategory: string
+  ) => {
+
+    if (category === nextCategory) return;
+
+    setSearchParams((current) => {
+
+      const next = new URLSearchParams(current);
+
+      if (nextCategory === "all") {
+
+        next.delete("category");
+
+      } else {
+
+        next.set("category", nextCategory);
+
+      }
+
+      next.delete("page");
+
+      return next;
+
+    });
+  };
+
+  // ======================================
+  // FILTER PRODUCTS BY PRICE
+  // ======================================
+
+  const changeSort = (nextSort: string) => {
+
+    if (sort === nextSort) return;
+
+    setSearchParams((current) => {
+
+      const next = new URLSearchParams(current);
+
+      if (nextSort === "latest") {
+
+        next.delete("sort");
+
+      } else {
+
+        next.set("sort", nextSort);
+
+      }
+
+      next.delete("page");
+
+      return next;
+
+    });
+  };
+
+  // ======================================
+  // CHANGE PAGE
+  // ======================================
+
+  const changePage = (nextPage: number) => {
+
+    if (nextPage < 1 || nextPage > pages) return;
+
+    setSearchParams((current) => {
+
+      const next = new URLSearchParams(current);
+
+      next.set("page", String(nextPage));
+
+      return next;
+
+    });
+
+    document
+      .getElementById("collection")
+      ?.scrollIntoView({
+        behavior: "smooth"
+      });
+  };
+
+  // ======================================
+  // CLEAR SEARCH
+  // ======================================
+
+  const clearSearch = () => {
+
+    setSearchParams((current) => {
+
+      const next = new URLSearchParams(current);
+
+      next.delete("search");
+
+      next.delete("page");
+
+      return next;
+
+    });
+  };
+
+  // ======================================
+  // HOMEPAGE
+  // ======================================
 
   return (
-    <main>
 
-      {/* HERO SECTION */}
+    <main className="luxury-home">
 
-      <section className="hero">
+      {/* HERO BANNER */}
 
-        <div className="container hero-content">
+      <section className="luxury-hero">
 
-          <div className="hero-copy">
+        <img
+          src="/images/hero-wine.jpg"
+          alt="Chrismilli promotional banner"
+          className="luxury-hero-image"
+          fetchPriority="high"
+        />
 
-            <span className="eyebrow gold-text">
-              THE CHRISMILLI COLLECTION
-            </span>
+      </section>
 
-            <h1>
-              Good taste.
-              <br />
-              Exceptional
-              <br />
-              <em>moments.</em>
-            </h1>
+      {/* PRODUCT COLLECTION */}
 
-            <p>
-              Discover an elegant collection
-              of wines for celebrations,
-              special occasions and thoughtful
-              gifting.
-            </p>
+      <section
+        className="luxury-collection"
+        id="collection"
+      >
 
-            <Link
-              to="/shop"
-              className="gold-button"
+        {/* CATEGORY HEADING */}
+
+        <div className="luxury-section-heading">
+
+          <h2>Categories</h2>
+
+        </div>
+
+        {/* CATEGORY AND PRICE FILTERS */}
+
+        <div className="luxury-filter-bar">
+
+          {/* CATEGORY DROPDOWN */}
+
+          <div className="luxury-filter-item">
+
+            <label htmlFor="category-filter">
+
+              Category
+
+            </label>
+
+            <select
+              id="category-filter"
+              className="luxury-filter-select"
+              value={category}
+              onChange={(event) =>
+                selectCategory(event.target.value)
+              }
             >
-              Explore our collection
-              <ArrowRight size={19} />
-            </Link>
 
-            <div className="hero-note">
-              Available by bottle or carton
-            </div>
+              <option value="all">
 
-          </div>
+                All products
 
-          <div className="hero-art">
+              </option>
 
-            <div className="hero-art-ring" />
+              {CATEGORIES.map((item) => (
 
-            <Wine
-              size={220}
-              strokeWidth={0.65}
-            />
+                <option
+                  key={item}
+                  value={item}
+                >
 
-            <span>CHRISMILLI</span>
+                  {item}
 
-            <small>THE WINE COLLECTION</small>
+                </option>
 
-          </div>
-
-        </div>
-      </section>
-
-      {/* STORE BENEFITS */}
-
-      <section className="benefits">
-
-        <div className="container benefits-grid">
-
-          <div>
-            <Wine />
-            <span>
-              <strong>Curated collection</strong>
-              <small>Discover our selection</small>
-            </span>
-          </div>
-
-          <div>
-            <Package />
-            <span>
-              <strong>Bottles and cartons</strong>
-              <small>Flexible purchase options</small>
-            </span>
-          </div>
-
-          <div>
-            <MessageCircle />
-            <span>
-              <strong>WhatsApp ordering</strong>
-              <small>Direct customer support</small>
-            </span>
-          </div>
-
-          <div>
-            <ShieldCheck />
-            <span>
-              <strong>Order confirmation</strong>
-              <small>Confirm before payment</small>
-            </span>
-          </div>
-
-        </div>
-      </section>
-
-      {/* CATEGORIES */}
-
-      <section className="section container">
-
-        <div className="section-heading centered">
-
-          <span className="eyebrow">
-            FIND YOUR PREFERENCE
-          </span>
-
-          <h2>Explore by category</h2>
-
-          <p>
-            A collection for different tastes
-            and occasions.
-          </p>
-
-        </div>
-
-        <div className="category-grid">
-
-          {CATEGORIES.map((category, index) => (
-            <Link
-              key={category}
-              to={`/shop?category=${encodeURIComponent(
-                category
-              )}`}
-              className={`category-card category-${index}`}
-            >
-              <Wine
-                size={44}
-                strokeWidth={1}
-              />
-
-              <h3>{category}</h3>
-
-              <span>
-                Explore
-                <ArrowRight size={15} />
-              </span>
-
-            </Link>
-          ))}
-
-        </div>
-
-      </section>
-
-      {/* FEATURED PRODUCTS */}
-
-      <section className="featured-section section">
-
-        <div className="container">
-
-          <div className="section-heading heading-row">
-
-            <div>
-              <span className="eyebrow">
-                SELECTED FOR YOU
-              </span>
-
-              <h2>Featured collection</h2>
-            </div>
-
-            <Link to="/shop" className="text-link">
-              View all products
-              <ArrowRight size={18} />
-            </Link>
-
-          </div>
-
-          {loading ? (
-            <p className="empty-state">
-              Loading collection...
-            </p>
-          ) : error ? (
-            <p className="empty-state">
-              Unable to load products.
-              Please refresh the page.
-            </p>
-          ) : products.length === 0 ? (
-            <p className="empty-state">
-              Our featured collection will
-              appear here soon.
-            </p>
-          ) : (
-            <div className="product-grid">
-
-              {products.map((product) => (
-                <ProductCard
-                  key={product._id}
-                  product={product}
-                />
               ))}
 
-            </div>
-          )}
+            </select>
+
+          </div>
+
+          {/* PRICE FILTER DROPDOWN */}
+
+          <div className="luxury-filter-item">
+
+            <label htmlFor="price-filter">
+
+              Filter by price
+
+            </label>
+
+            <select
+              id="price-filter"
+              className="luxury-filter-select"
+              value={sort}
+              onChange={(event) =>
+                changeSort(event.target.value)
+              }
+            >
+
+              <option value="latest">
+
+                Default
+
+              </option>
+
+              <option value="price-low">
+
+                Price: Low to high
+
+              </option>
+
+              <option value="price-high">
+
+                Price: High to low
+
+              </option>
+
+            </select>
+
+          </div>
 
         </div>
 
-      </section>
+        {/* SEARCH RESULTS */}
 
-      {/* BRAND SECTION */}
+        {search && (
 
-      <section className="brand-story">
+          <div className="luxury-search-results">
 
-        <div className="container">
+            <p>
 
-          <span className="eyebrow gold-text">
-            THE CHRISMILLI EXPERIENCE
-          </span>
+              Search results for:{" "}
 
-          <h2>
-            Every bottle.
-            <br />
-            Every occasion.
-            <br />
-            Every story.
-          </h2>
+              <strong>{search}</strong>
 
-          <p>
-            Discover something special for
-            your next memorable occasion.
+            </p>
+
+            <button
+              type="button"
+              onClick={clearSearch}
+            >
+
+              Clear search
+
+            </button>
+
+          </div>
+
+        )}
+
+        {/* PRODUCT COUNT */}
+
+        {!loading && !error && (
+
+          <p className="luxury-results">
+
+            Showing {products.length} of {total} products
+
           </p>
 
-          <Link
-            to="/about"
-            className="gold-button"
-          >
-            Discover Chrismilli
-            <ArrowRight size={18} />
-          </Link>
+        )}
 
-        </div>
+        {/* LOADING STATE */}
+
+        {loading ? (
+
+          <div
+            className="luxury-product-grid"
+            aria-busy="true"
+            aria-label="Loading products"
+          >
+
+            {Array.from(
+              { length: 8 },
+              (_, index) => (
+
+                <div
+                  key={index}
+                  className="luxury-skeleton"
+                >
+
+                  <div className="skeleton-image" />
+
+                  <div className="skeleton-line" />
+
+                  <div className="skeleton-line short" />
+
+                </div>
+
+              )
+            )}
+
+          </div>
+
+        ) : error ? (
+
+          /* ERROR STATE */
+
+          <div className="luxury-empty">
+
+            <p>
+
+              Unable to load our collection.
+
+            </p>
+
+            <button
+              type="button"
+              className="luxury-add-button"
+              onClick={() => {
+                setRetry((value) => value + 1);
+              }}
+            >
+
+              <RefreshCw size={16} />
+
+              Try again
+
+            </button>
+
+          </div>
+
+        ) : products.length === 0 ? (
+
+          /* EMPTY STATE */
+
+          <div className="luxury-empty">
+
+            <Wine
+              size={48}
+              strokeWidth={1}
+            />
+
+            <h3>No products available</h3>
+
+            <p>
+
+              {search
+                ? "No products match your search."
+                : "Please explore another category."}
+
+            </p>
+
+          </div>
+
+        ) : (
+
+          /* PRODUCT GRID */
+
+          <div className="luxury-product-grid">
+
+            {products.map((product) => (
+
+              <ProductCard
+                key={product._id}
+                product={product}
+              />
+
+            ))}
+
+          </div>
+
+        )}
+
+        {/* PAGINATION */}
+
+        {!loading && !error && pages > 1 && (
+
+          <div className="luxury-pagination">
+
+            <button
+              type="button"
+              disabled={page <= 1}
+              onClick={() =>
+                changePage(page - 1)
+              }
+            >
+
+              Previous
+
+            </button>
+
+            <span>
+
+              {page} of {pages}
+
+            </span>
+
+            <button
+              type="button"
+              disabled={page >= pages}
+              onClick={() =>
+                changePage(page + 1)
+              }
+            >
+
+              Next
+
+              <ChevronRight size={16} />
+
+            </button>
+
+          </div>
+
+        )}
 
       </section>
 
+      {/* FLOATING WHATSAPP BUTTON */}
+
+      <a
+        href={createContactLink()}
+        className="luxury-floating-whatsapp"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chat with Chrismilli on WhatsApp"
+      >
+
+        <MessageCircle
+          size={29}
+          strokeWidth={2}
+        />
+
+      </a>
+
     </main>
+
   );
 }

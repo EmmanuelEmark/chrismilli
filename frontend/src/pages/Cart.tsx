@@ -161,7 +161,7 @@ export default function Cart() {
         </p>
 
         <Link
-          to="/shop"
+          to="/"
           className="primary-button"
         >
           Explore collection
@@ -176,7 +176,7 @@ export default function Cart() {
 
       <Link
         className="text-link"
-        to="/shop"
+        to="/"
       >
         <ArrowLeft size={18} />
         Continue shopping

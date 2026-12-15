@@ -3,7 +3,8 @@ import {
   Routes,
   Route,
   Outlet,
-  Link
+  Link,
+   Navigate
 } from "react-router-dom";
 
 import { Toaster } from "react-hot-toast";
@@ -14,7 +15,7 @@ import Footer from "./components/Footer";
 import ProtectedRoute from "./components/ProtectedRoute";
 
 import Home from "./pages/Home";
-import Shop from "./pages/Shop";
+
 import ProductDetails from "./pages/ProductDetails";
 import Cart from "./pages/Cart";
 
@@ -83,9 +84,9 @@ export default function App() {
             <Route index element={<Home />} />
 
             <Route
-              path="/shop"
-              element={<Shop />}
-            />
+  path="/shop"
+  element={<Navigate to="/" replace />}
+/>
 
             <Route
               path="/product/:id"

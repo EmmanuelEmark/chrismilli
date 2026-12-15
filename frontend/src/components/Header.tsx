@@ -10,10 +10,9 @@ import {
   Menu,
   X,
   Search,
-  ShoppingBag,
+  ShoppingCart,
   MessageCircle
 } from "lucide-react";
-
 import { useCart } from "../context/CartContext";
 
 import { createContactLink } from "../utils/whatsapp";
@@ -21,8 +20,7 @@ import { createContactLink } from "../utils/whatsapp";
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const [searchOpen, setSearchOpen] =
-    useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
 
   const [search, setSearch] = useState("");
 
@@ -31,32 +29,134 @@ export default function Header() {
   const navigate = useNavigate();
 
   return (
-    <header className="site-header">
+    <header className="luxury-header">
 
-      <div className="announcement">
-        Exceptional wines. Exceptional occasions.
+      {/* TOP ANNOUNCEMENT */}
+
+      <div className="luxury-announcement">
+
+        <a
+          href={createContactLink()}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <MessageCircle size={15} />
+
+          <span>
+            WhatsApp: 09037923291
+          </span>
+        </a>
+
+        <span className="announcement-divider">
+          |
+        </span>
+
+        <span>
+          Premium wine collection
+        </span>
+
       </div>
 
-      <div className="header-inner container">
+      {/* MAIN HEADER */}
+
+      <div className="luxury-header-inner">
+
+        <button
+          type="button"
+          className="luxury-icon mobile-menu-button"
+          aria-label="Open navigation"
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen(!menuOpen)}
+        >
+          {menuOpen
+            ? <X size={25} />
+            : <Menu size={25} />}
+        </button>
 
         <Link
           to="/"
-          className="brand"
+          className="luxury-brand"
           onClick={() => setMenuOpen(false)}
         >
-          <img src="/logo.svg" alt="Chrismilli" />
+
+          <img
+            src="/logo.svg"
+            alt="Chrismilli logo"
+          />
 
           <div>
             <strong>CHRISMILLI</strong>
-            <small>THE WINE COLLECTION</small>
+
+            <small>
+              THE WINE COLLECTION
+            </small>
           </div>
+
         </Link>
 
-        <nav
-          className={`navigation ${
-            menuOpen ? "navigation-open" : ""
-          }`}
-        >
+        {/* DESKTOP NAVIGATION */}
+
+        <nav className="luxury-desktop-nav">
+
+          <NavLink to="/" end>
+            Home
+          </NavLink>
+
+          
+
+          <NavLink to="/about">
+            About us
+          </NavLink>
+
+          <NavLink to="/contact">
+            Contact
+          </NavLink>
+
+        </nav>
+
+        {/* HEADER ICONS */}
+
+        <div className="luxury-header-actions">
+
+          
+
+          <button
+            type="button"
+            className="luxury-icon"
+            aria-label="Search products"
+            aria-expanded={searchOpen}
+            onClick={() =>
+              setSearchOpen(!searchOpen)
+            }
+          >
+            <Search size={23} />
+          </button>
+
+          <Link
+            to="/cart"
+            className="luxury-icon luxury-cart"
+            aria-label={`Shopping cart, ${totalItems} items`}
+          >
+
+           <ShoppingCart size={24} />
+
+            {totalItems > 0 && (
+              <span className="luxury-cart-count">
+                {totalItems}
+              </span>
+            )}
+
+          </Link>
+
+        </div>
+
+      </div>
+
+      {/* MOBILE NAVIGATION */}
+
+      {menuOpen && (
+        <nav className="luxury-mobile-nav">
+
           <NavLink
             to="/"
             end
@@ -65,12 +165,7 @@ export default function Header() {
             Home
           </NavLink>
 
-          <NavLink
-            to="/shop"
-            onClick={() => setMenuOpen(false)}
-          >
-            Shop
-          </NavLink>
+          
 
           <NavLink
             to="/about"
@@ -85,90 +180,48 @@ export default function Header() {
           >
             Contact
           </NavLink>
+
         </nav>
+      )}
 
-        <div className="header-actions">
-
-          <button
-            className="icon-button"
-            aria-label="Search products"
-            aria-expanded={searchOpen}
-            onClick={() =>
-              setSearchOpen(!searchOpen)
-            }
-          >
-            <Search size={22} />
-          </button>
-
-          <a
-            className="icon-button desktop-only"
-            href={createContactLink()}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Contact Chrismilli"
-          >
-            <MessageCircle size={22} />
-          </a>
-
-          <Link
-            to="/cart"
-            className="cart-button icon-button"
-            aria-label={`Shopping bag, ${totalItems} items`}
-          >
-            <ShoppingBag size={23} />
-
-            {totalItems > 0 && (
-              <span>{totalItems}</span>
-            )}
-          </Link>
-
-          <button
-            className="icon-button mobile-toggle"
-            aria-label="Toggle menu"
-            aria-expanded={menuOpen}
-            onClick={() =>
-              setMenuOpen(!menuOpen)
-            }
-          >
-            {menuOpen ? <X /> : <Menu />}
-          </button>
-        </div>
-      </div>
+      {/* SEARCH BAR */}
 
       {searchOpen && (
         <form
-          className="header-search container"
+          className="luxury-search"
           onSubmit={(event) => {
             event.preventDefault();
 
             navigate(
-              `/shop?search=${encodeURIComponent(
-                search.trim()
-              )}`
-            );
+  `/?search=${encodeURIComponent(
+    search.trim()
+  )}`
+);
 
             setSearchOpen(false);
             setMenuOpen(false);
           }}
         >
+
+          <Search size={20} />
+
           <input
             autoFocus
-            aria-label="Search wines"
-            placeholder="Search wines, brands..."
+            placeholder="Search our collection..."
+            aria-label="Search collection"
             value={search}
             onChange={(event) =>
               setSearch(event.target.value)
             }
           />
 
-          <button
-            className="primary-button"
-            type="submit"
-          >
+          <button type="submit">
             Search
           </button>
+
         </form>
       )}
+
     </header>
   );
 }

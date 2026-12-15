@@ -80,12 +80,28 @@ export interface LoginResponse {
   admin: Admin;
 }
 
-export const CATEGORIES: Category[] = [
+export const CATEGORIES = [
   "Red Wine",
   "White Wine",
   "Rosé Wine",
   "Sparkling Wine",
   "Champagne",
   "Non-Alcoholic Wine",
+  "Sweet Wine",
+  "Fortified Wine",
+  "Cognac",
+  "Brandy",
+  "Whisky",
+  "Vodka",
+  "Gin",
+  "Rum",
+  "Tequila",
+  "Liqueur",
+  "Beer",
+  "Cider",
+  "Bitters",
+  "Cream Liqueur",
+  "Non-Alcoholic Drinks",
+  "Energy Drinks",
   "Other"
-];
+] as const;

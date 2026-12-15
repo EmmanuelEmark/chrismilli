@@ -1,0 +1,1193 @@
+/* ======================================
+   CHRISMILLI PREMIUM REDESIGN
+====================================== */
+
+:root {
+  --luxury-burgundy: #600d23;
+  --luxury-dark: #350a15;
+  --luxury-gold: #cba35f;
+  --luxury-ivory: #faf8f4;
+  --luxury-text: #211719;
+  --luxury-muted: #827677;
+  --luxury-border: #eae3da;
+}
+
+/* ======================================
+   HEADER
+====================================== */
+
+.luxury-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--luxury-ivory);
+  box-shadow: 0 2px 12px #00000006;
+}
+
+.luxury-announcement {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  padding: 9px 15px;
+  background: var(--luxury-burgundy);
+  color: white;
+  font-size: 12px;
+}
+
+.luxury-announcement a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.announcement-divider {
+  opacity: 0.5;
+}
+
+.luxury-header-inner {
+  width: min(94%, 1440px);
+  min-height: 85px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.luxury-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.luxury-brand img {
+  width: 43px;
+  height: 49px;
+  object-fit: contain;
+}
+
+.luxury-brand > div {
+  border-left: 1px solid var(--luxury-burgundy);
+  padding-left: 12px;
+}
+
+.luxury-brand strong {
+  display: block;
+  font-family: var(--serif);
+  color: var(--luxury-dark);
+  font-size: 25px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.luxury-brand small {
+  display: block;
+  color: var(--luxury-muted);
+  font-size: 8px;
+  letter-spacing: 2px;
+  margin-top: 4px;
+}
+
+.luxury-desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+}
+
+.luxury-desktop-nav a {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--luxury-text);
+  position: relative;
+}
+
+.luxury-desktop-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -7px;
+  width: 0;
+  height: 1px;
+  background: var(--luxury-gold);
+  transition: width 0.3s ease;
+}
+
+.luxury-desktop-nav a:hover::after,
+.luxury-desktop-nav a.active::after {
+  width: 100%;
+}
+
+.luxury-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.luxury-currency {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+}
+
+.luxury-icon {
+  border: none;
+  background: transparent;
+  color: var(--luxury-dark);
+  padding: 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.luxury-cart {
+  position: relative;
+}
+
+.luxury-cart-count {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background: var(--luxury-burgundy);
+  color: white;
+  min-width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 10px;
+  padding: 2px;
+}
+
+.mobile-menu-button {
+  display: none;
+}
+
+.luxury-mobile-nav {
+  display: none;
+}
+
+.luxury-search {
+  width: min(94%, 900px);
+  margin: 0 auto;
+  padding: 0 0 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.luxury-search input {
+  flex: 1;
+  min-width: 0;
+  background: white;
+  border: 1px solid var(--luxury-border);
+}
+
+.luxury-search button {
+  border: none;
+  border-radius: 5px;
+  background: var(--luxury-burgundy);
+  color: white;
+  padding: 14px 20px;
+}
+
+/* ======================================
+   HOMEPAGE
+====================================== */
+
+.luxury-home {
+  background: var(--luxury-ivory);
+  color: var(--luxury-text);
+}
+
+/* ======================================
+   HERO BANNER
+====================================== */
+
+.luxury-hero {
+  position: relative;
+  min-height: 490px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+
+  background-color: #350a15;
+
+  background-image: url("/images/hero-wine.jpg");
+
+  background-size: cover;
+  background-position: center right;
+}
+
+.luxury-hero-overlay {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    90deg,
+    rgba(25, 5, 11, 0.94) 0%,
+    rgba(35, 7, 15, 0.78) 30%,
+    rgba(35, 7, 15, 0.2) 70%,
+    transparent 100%
+  );
+}
+
+.luxury-hero-content {
+  position: relative;
+  z-index: 2;
+  width: min(88%, 1300px);
+  margin: auto;
+  padding: 60px 0;
+  color: white;
+  animation: luxury-fade-up 0.7s ease both;
+}
+
+.luxury-hero-label {
+  display: inline-block;
+  color: #f1d5a2;
+  font-size: 11px;
+  letter-spacing: 4px;
+  margin-bottom: 20px;
+}
+
+.luxury-hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(45px, 6vw, 85px);
+  line-height: 1.06;
+  font-weight: 500;
+  letter-spacing: -2px;
+  margin: 0 0 22px;
+}
+
+.luxury-hero h1 em {
+  color: #dfbc7c;
+  font-weight: 400;
+}
+
+.luxury-hero p {
+  max-width: 420px;
+  font-size: 16px;
+  line-height: 1.7;
+  color: #f5eae4;
+  margin-bottom: 28px;
+}
+
+.luxury-hero-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: linear-gradient(
+    110deg,
+    #e8c78e,
+    #cba35f
+  );
+  color: #2d160d;
+  border-radius: 30px;
+  padding: 15px 26px;
+  font-size: 14px;
+  font-weight: 700;
+  transition: transform 0.3s ease;
+}
+
+.luxury-hero-button:hover {
+  transform: translateY(-3px);
+}
+
+@keyframes luxury-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ======================================
+   COLLECTION SECTION
+====================================== */
+
+.luxury-collection {
+  width: min(94%, 1400px);
+  margin: auto;
+  padding: 45px 0 60px;
+  scroll-margin-top: 135px;
+}
+
+.luxury-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 15px;
+  margin-bottom: 24px;
+}
+
+.luxury-section-label {
+  display: block;
+  color: var(--luxury-muted);
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.luxury-section-heading h2 {
+  font-family: var(--serif);
+  font-size: clamp(25px, 3vw, 40px);
+  color: var(--luxury-burgundy);
+  margin: 0;
+  font-weight: 500;
+}
+
+.luxury-view-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--luxury-burgundy);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ======================================
+   CATEGORY BUTTONS
+====================================== */
+
+.luxury-categories {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 5px 1px 15px;
+  margin-bottom: 15px;
+  scrollbar-width: none;
+}
+
+.luxury-categories::-webkit-scrollbar {
+  display: none;
+}
+
+.category-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  flex-shrink: 0;
+  padding: 10px 22px;
+  min-height: 42px;
+  border: 1px solid #ded4c9;
+  border-radius: 30px;
+  background: transparent;
+  color: var(--luxury-text);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.category-pill.active {
+  color: white;
+  background: var(--luxury-burgundy);
+  border-color: var(--luxury-burgundy);
+}
+
+.category-pill:hover {
+  transform: translateY(-2px);
+}
+
+.luxury-results {
+  color: var(--luxury-muted);
+  font-size: 12px;
+  margin-bottom: 18px;
+}
+
+/* ======================================
+   PRODUCT GRID
+====================================== */
+
+.luxury-product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.luxury-product-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: #ffffff;
+  border: 1px solid var(--luxury-border);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 3px 10px #35100d05;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.luxury-product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px #35100d12;
+}
+
+/* PRODUCT PHOTOGRAPH */
+
+.luxury-product-image {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1 / 1.12;
+  overflow: hidden;
+  background: #f2eee8;
+  color: var(--luxury-burgundy);
+}
+
+.luxury-product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 12px;
+  transition: transform 0.4s ease;
+}
+
+.luxury-product-card:hover
+.luxury-product-image img {
+  transform: scale(1.04);
+}
+
+.luxury-product-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  border-radius: 20px;
+  padding: 6px 12px;
+  background: #e8c68a;
+  color: #36200c;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.luxury-stock-badge {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  padding: 6px 10px;
+  background: #262626;
+  border-radius: 20px;
+  color: white;
+  font-size: 10px;
+}
+
+/* PRODUCT DETAILS */
+
+.luxury-product-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 17px;
+}
+
+.luxury-product-category {
+  display: block;
+  color: var(--luxury-muted);
+  font-size: 10px;
+  margin-bottom: 7px;
+}
+
+.luxury-product-info h3 {
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--luxury-text);
+  margin: 0 0 12px;
+  overflow-wrap: anywhere;
+}
+
+.luxury-product-pricing {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.luxury-bottle-price {
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--luxury-dark);
+}
+
+.luxury-product-pricing small {
+  color: var(--luxury-muted);
+  font-size: 10px;
+}
+
+.luxury-carton-price {
+  color: var(--luxury-muted);
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 7px 0 15px;
+}
+
+.luxury-carton-price strong {
+  color: var(--luxury-dark);
+}
+
+/* PRODUCT BUTTON */
+
+.luxury-add-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 43px;
+  background: var(--luxury-burgundy);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 11px;
+  font-size: 13px;
+  font-weight: 500;
+  margin-top: auto;
+  text-align: center;
+}
+
+.luxury-add-button:hover {
+  transform: translateY(-2px);
+}
+
+/* ======================================
+   LOADING ANIMATION
+====================================== */
+
+.luxury-skeleton {
+  background: white;
+  border-radius: 12px;
+  border: 1px solid var(--luxury-border);
+  overflow: hidden;
+  padding-bottom: 22px;
+}
+
+.skeleton-image {
+  aspect-ratio: 1 / 1.12;
+}
+
+.skeleton-image,
+.skeleton-line {
+  background: linear-gradient(
+    90deg,
+    #eee9e2 25%,
+    #f9f6f0 50%,
+    #eee9e2 75%
+  );
+
+  background-size: 200% 100%;
+
+  animation: luxury-loading 1.5s infinite;
+}
+
+.skeleton-line {
+  height: 13px;
+  margin: 18px 15px 0;
+  border-radius: 4px;
+}
+
+.skeleton-line.short {
+  width: 45%;
+}
+
+@keyframes luxury-loading {
+  from {
+    background-position: 200% 0;
+  }
+
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* ======================================
+   EMPTY AND ERROR STATES
+====================================== */
+
+.luxury-empty {
+  min-height: 230px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 15px;
+  color: var(--luxury-burgundy);
+  padding: 30px;
+}
+
+.luxury-empty h3,
+.luxury-empty p {
+  margin: 0;
+}
+
+.luxury-empty .luxury-add-button {
+  width: auto;
+  margin-top: 0;
+  padding-inline: 25px;
+}
+
+/* ======================================
+   PAGINATION
+====================================== */
+
+.luxury-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  padding-top: 35px;
+  font-size: 13px;
+}
+
+.luxury-pagination button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid var(--luxury-burgundy);
+  background: transparent;
+  color: var(--luxury-burgundy);
+  border-radius: 5px;
+  padding: 10px 18px;
+}
+
+
+
+/* ======================================
+   FLOATING WHATSAPP BUTTON
+====================================== */
+
+.luxury-floating-whatsapp {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  z-index: 90;
+  width: 57px;
+  height: 57px;
+  display: grid;
+  place-items: center;
+  color: white;
+  background: #25d366;
+  border: 3px solid white;
+  border-radius: 50%;
+  box-shadow: 0 4px 20px #169b4940;
+  transition: transform 0.3s ease;
+}
+
+.luxury-floating-whatsapp:hover {
+  transform: scale(1.08);
+}
+
+/* ======================================
+   TABLET
+====================================== */
+
+@media (max-width: 1050px) {
+
+  .luxury-desktop-nav {
+    gap: 18px;
+  }
+
+  .luxury-brand strong {
+    font-size: 21px;
+  }
+
+  .luxury-header-actions {
+    gap: 10px;
+  }
+
+  .luxury-product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .luxury-hero {
+    min-height: 390px;
+  }
+
+}
+
+/* ======================================
+   MOBILE RESPONSIVENESS
+====================================== */
+
+@media (max-width: 760px) {
+
+  .luxury-announcement {
+    gap: 8px;
+    font-size: 10px;
+    padding: 8px 5px;
+  }
+
+  .luxury-announcement svg {
+    width: 13px;
+  }
+
+  .luxury-header-inner {
+    width: 94%;
+    min-height: 65px;
+    gap: 8px;
+  }
+
+  .mobile-menu-button {
+    display: inline-flex;
+  }
+
+  .luxury-desktop-nav {
+    display: none;
+  }
+
+  .luxury-brand {
+    gap: 7px;
+  }
+
+  .luxury-brand img {
+    width: 28px;
+    height: 35px;
+  }
+
+  .luxury-brand > div {
+    padding-left: 7px;
+  }
+
+  .luxury-brand strong {
+    font-size: 17px;
+    letter-spacing: 0.3px;
+  }
+
+  .luxury-brand small {
+    font-size: 5.5px;
+    letter-spacing: 0.9px;
+  }
+
+  .luxury-header-actions {
+    gap: 7px;
+  }
+
+  .luxury-header-actions svg {
+    width: 21px;
+    height: 21px;
+  }
+
+  .luxury-icon {
+    padding: 3px;
+  }
+
+  .luxury-currency {
+    display: none;
+  }
+
+  .luxury-mobile-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 20px 5%;
+    border-top: 1px solid var(--luxury-border);
+    background: var(--luxury-ivory);
+  }
+
+  .luxury-mobile-nav a {
+    font-size: 14px;
+    color: var(--luxury-burgundy);
+  }
+
+  .luxury-hero {
+    min-height: 235px;
+    background-position: 65% center;
+  }
+
+  .luxury-hero-overlay {
+    background: linear-gradient(
+      90deg,
+      rgba(25, 5, 11, 0.94) 0%,
+      rgba(35, 7, 15, 0.72) 42%,
+      rgba(35, 7, 15, 0.12) 100%
+    );
+  }
+
+  .luxury-hero-content {
+    width: 90%;
+    padding: 28px 0;
+  }
+
+  .luxury-hero-label {
+    font-size: 7px;
+    letter-spacing: 1.7px;
+    margin-bottom: 11px;
+  }
+
+  .luxury-hero h1 {
+    font-size: clamp(30px, 8vw, 48px);
+    letter-spacing: -0.7px;
+    margin-bottom: 11px;
+  }
+
+  .luxury-hero p {
+    max-width: 200px;
+    font-size: 11px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+  }
+
+  .luxury-hero-button {
+    padding: 10px 16px;
+    font-size: 11px;
+    gap: 8px;
+  }
+
+  .luxury-hero-button svg {
+    width: 14px;
+  }
+
+  .luxury-collection {
+    width: 92%;
+    padding: 25px 0 40px;
+    scroll-margin-top: 110px;
+  }
+
+  .luxury-section-heading {
+    gap: 8px;
+    margin-bottom: 15px;
+  }
+
+  .luxury-section-label {
+    font-size: 7px;
+    letter-spacing: 1.3px;
+    margin-bottom: 5px;
+  }
+
+  .luxury-section-heading h2 {
+    font-size: 23px;
+  }
+
+  .luxury-view-all {
+    font-size: 11px;
+    gap: 4px;
+  }
+
+  .luxury-view-all svg {
+    width: 14px;
+  }
+
+  .luxury-categories {
+    gap: 7px;
+    padding-bottom: 10px;
+    margin-bottom: 8px;
+  }
+
+  .category-pill {
+    min-height: 34px;
+    padding: 8px 14px;
+    font-size: 11px;
+  }
+
+  .luxury-results {
+    font-size: 10px;
+    margin-bottom: 12px;
+  }
+
+  /* TWO PRODUCTS PER ROW */
+
+  .luxury-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .luxury-product-card {
+    border-radius: 9px;
+  }
+
+  .luxury-product-image {
+    aspect-ratio: 1 / 1.15;
+  }
+
+  .luxury-product-image img {
+    padding: 8px;
+  }
+
+  .luxury-product-info {
+    padding: 11px;
+  }
+
+  .luxury-product-category {
+    font-size: 8px;
+    margin-bottom: 5px;
+  }
+
+  .luxury-product-info h3 {
+    font-size: 15px;
+    margin-bottom: 8px;
+  }
+
+  .luxury-bottle-price {
+    font-size: 17px;
+  }
+
+  .luxury-product-pricing {
+    gap: 3px;
+  }
+
+  .luxury-product-pricing small {
+    font-size: 8px;
+  }
+
+  .luxury-carton-price {
+    font-size: 10px;
+    margin: 5px 0 11px;
+  }
+
+  .luxury-product-badge {
+    top: 7px;
+    left: 7px;
+    font-size: 8px;
+    padding: 4px 8px;
+  }
+
+  .luxury-add-button {
+    font-size: 11px;
+    min-height: 36px;
+    padding: 8px 4px;
+    gap: 5px;
+  }
+
+  .luxury-add-button svg {
+    width: 14px;
+  }
+
+  .luxury-services {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 30px 15px;
+  }
+
+  .luxury-floating-whatsapp {
+    width: 50px;
+    height: 50px;
+    bottom: 18px;
+    right: 15px;
+  }
+
+}
+
+/* EXTRA SMALL PHONES */
+
+@media (max-width: 360px) {
+
+  .luxury-brand strong {
+    font-size: 14px;
+  }
+
+  .luxury-brand img {
+    width: 23px;
+  }
+
+  .luxury-section-heading h2 {
+    font-size: 20px;
+  }
+
+  .luxury-product-info {
+    padding: 8px;
+  }
+
+  .luxury-bottle-price {
+    font-size: 15px;
+  }
+
+}
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .luxury-hero-content,
+  .skeleton-image,
+  .skeleton-line {
+    animation: none;
+  }
+
+  .luxury-product-card,
+  .luxury-product-image img,
+  .luxury-add-button {
+    transition: none;
+  }
+
+}
+
+/* ======================================
+   FULL HERO BANNER IMAGE
+====================================== */
+
+.luxury-hero {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  background: none;
+}
+
+.luxury-hero-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1920 / 800;
+  object-fit: contain;
+}
+
+.luxury-hero-overlay,
+.luxury-hero-content {
+  display: none;
+}
+
+/* MOBILE HERO BANNER */
+
+@media (max-width: 760px) {
+
+  .luxury-hero {
+    height: auto;
+    min-height: 0;
+    padding: 0;
+  }
+
+  .luxury-hero-image {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+
+}
+
+
+/* ======================================
+   CATEGORY AND PRICE DROPDOWNS
+====================================== */
+
+.luxury-filter-bar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 250px));
+  align-items: end;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.luxury-filter-item {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.luxury-filter-item label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--luxury-text);
+}
+
+.luxury-filter-select {
+  width: 100%;
+  height: 48px;
+  padding: 12px 38px 12px 15px;
+
+  background-color: #ffffff;
+
+  color: var(--luxury-dark);
+
+  border: 1px solid #ded4c9;
+  border-radius: 7px;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+
+  cursor: pointer;
+
+  appearance: none;
+  -webkit-appearance: none;
+
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23600D23' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 18px;
+
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.luxury-filter-select:hover {
+  border-color: var(--luxury-gold);
+}
+
+.luxury-filter-select:focus {
+  outline: none;
+
+  border-color: var(--luxury-burgundy);
+
+  box-shadow: 0 0 0 3px rgba(96, 13, 35, 0.08);
+}
+
+.luxury-filter-select option {
+  background: #ffffff;
+  color: var(--luxury-text);
+}
+
+.luxury-section-heading h2 {
+  margin: 0;
+}
+
+/* ======================================
+   MOBILE RESPONSIVENESS
+====================================== */
+
+@media (max-width: 760px) {
+
+  .luxury-filter-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 10px;
+
+    margin-bottom: 18px;
+  }
+
+  .luxury-filter-item {
+    width: 100%;
+    gap: 6px;
+  }
+
+  .luxury-filter-item label {
+    font-size: 11px;
+  }
+
+  .luxury-filter-select {
+    height: 44px;
+    min-height: 44px;
+
+    font-size: 12px;
+
+    padding: 10px 27px 10px 10px;
+
+    background-position: right 8px center;
+
+    background-size: 14px;
+
+    border-radius: 6px;
+  }
+
+  .luxury-section-heading {
+    margin-bottom: 18px;
+  }
+
+}

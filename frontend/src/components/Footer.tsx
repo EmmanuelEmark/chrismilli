@@ -38,7 +38,7 @@ export default function Footer() {
           <h3>Explore</h3>
 
           <Link to="/">Home</Link>
-          <Link to="/shop">Our collection</Link>
+          
           <Link to="/about">About us</Link>
           <Link to="/contact">Contact</Link>
         </div>

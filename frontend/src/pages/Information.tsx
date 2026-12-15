@@ -51,7 +51,7 @@ export function About() {
           </p>
 
           <Link
-            to="/shop"
+            to="/"
             className="primary-button"
           >
             Explore collection
