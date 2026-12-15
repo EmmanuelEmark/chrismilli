@@ -20,6 +20,8 @@ import type {
   ProductsResponse
 } from "../types";
 
+import HeroSlider from "../components/HeroSlider";
+
 import { createContactLink } from "../utils/whatsapp";
 
 import "../styles/home.css";
@@ -240,18 +242,10 @@ export default function Home() {
 
     <main className="luxury-home">
 
-      {/* HERO BANNER */}
 
-      <section className="luxury-hero">
+     {/* HERO BANNER */}
 
-        <img
-          src="/images/hero-wine.jpg"
-          alt="Chrismilli promotional banner"
-          className="luxury-hero-image"
-          fetchPriority="high"
-        />
-
-      </section>
+<HeroSlider />
 
       {/* PRODUCT COLLECTION */}
 
