@@ -1,121 +1,86 @@
 import { Link } from "react-router-dom";
-
-import {
-  ShoppingBag,
-  Wine
-} from "lucide-react";
+import { ChevronRight, Wine } from "lucide-react";
 
 import type { Product } from "../types";
-
 import { formatCurrency } from "../utils/currency";
 
 interface Props {
   product: Product;
 }
 
-export default function ProductCard({
-  product
-}: Props) {
-
+export default function ProductCard({ product }: Props) {
   return (
-    <article className="luxury-product-card">
-
-      {/* PRODUCT IMAGE */}
-
+    <article className="modern-product-card">
       <Link
         to={`/product/${product._id}`}
-        className="luxury-product-image"
+        className="modern-product-link"
       >
+        <div className="modern-product-image-wrap">
+          {product.featured && (
+            <span className="modern-product-badge">
+              Featured
+            </span>
+          )}
 
-        {product.images[0]?.url ? (
-          <img
-            src={product.images[0].url}
-            alt={product.name}
-            loading="lazy"
-          />
-        ) : (
-          <Wine
-            size={65}
-            strokeWidth={1}
-          />
-        )}
+          {product.stock === 0 && (
+            <span className="modern-stock-badge">
+              Out of stock
+            </span>
+          )}
 
-        {product.featured && (
-          <span className="luxury-product-badge">
-            Featured
-          </span>
-        )}
+          {product.images[0]?.url ? (
+            <img
+              src={product.images[0].url}
+              alt={product.name}
+              className="modern-product-image"
+              loading="lazy"
+            />
+          ) : (
+            <div className="modern-product-placeholder">
+              <Wine size={56} strokeWidth={1.4} />
+            </div>
+          )}
+        </div>
 
-        {product.stock === 0 && (
-          <span className="luxury-stock-badge">
-            Out of stock
-          </span>
-        )}
+        <div className="modern-product-info">
+          <p className="modern-product-meta">
+            {product.category}
+            {product.bottleSize ? ` • ${product.bottleSize}` : ""}
+          </p>
 
+          <h3 className="modern-product-title">
+            {product.name}
+          </h3>
+
+          <div className="modern-product-price-row">
+            <div>
+              <p className="modern-price-label">
+                Bottle
+              </p>
+              <h4 className="modern-product-price">
+                {formatCurrency(product.bottlePrice)}
+              </h4>
+            </div>
+
+            <div className="modern-carton-block">
+              <p className="modern-price-label">
+                Carton ({product.bottlesPerCarton})
+              </p>
+              <p className="modern-carton-price">
+                {formatCurrency(product.cartonPrice)}
+              </p>
+            </div>
+          </div>
+
+          <div className="modern-product-footer">
+            <span className="modern-view-details">
+              View details
+            </span>
+
+            <ChevronRight size={18} />
+          </div>
+        </div>
       </Link>
-
-      {/* PRODUCT INFORMATION */}
-
-      <div className="luxury-product-info">
-
-        <span className="luxury-product-category">
-
-          {product.category}
-
-          {product.bottleSize &&
-            ` · ${product.bottleSize}`}
-
-        </span>
-
-        <Link to={`/product/${product._id}`}>
-          <h3>{product.name}</h3>
-        </Link>
-
-        {/* PRODUCT PRICING */}
-
-        <div className="luxury-product-pricing">
-
-          <strong className="luxury-bottle-price">
-
-            {formatCurrency(
-              product.bottlePrice
-            )}
-
-          </strong>
-
-          <small>Per bottle</small>
-
-        </div>
-
-        <div className="luxury-carton-price">
-
-          Carton ({product.bottlesPerCarton}):{" "}
-
-          <strong>
-            {formatCurrency(
-              product.cartonPrice
-            )}
-          </strong>
-
-        </div>
-
-        {/* PURCHASE BUTTON */}
-
-        <Link
-          to={`/product/${product._id}`}
-          className="luxury-add-button"
-        >
-
-          <ShoppingBag size={17} />
-
-          {product.stock > 0
-            ? "Select quantity"
-            : "View product"}
-
-        </Link>
-
-      </div>
-
     </article>
   );
 }

@@ -6,7 +6,7 @@ import {
 } from "react-router-dom";
 
 import {
-  ShoppingBag,
+  ShoppingCart,
   Wine,
   ArrowLeft
 } from "lucide-react";
@@ -260,7 +260,7 @@ export default function ProductDetails() {
           </div>
 
           <button
-            className="primary-button full-width"
+            className="primary-button full-width compact-cart-button"
             disabled={max < quantity}
             onClick={() => {
               const added = addToCart(
@@ -280,15 +280,15 @@ export default function ProductDetails() {
               }
             }}
           >
-            <ShoppingBag size={20} />
-            Add to shopping bag
+            <ShoppingCart size={17} /> 
+            Add  to Cart
           </button>
 
           <Link
             to="/cart"
-            className="outline-button full-width"
+            className="outline-button full-width compact-cart-button"
           >
-            View shopping bag
+            View Cart
           </Link>
 
         </div>
